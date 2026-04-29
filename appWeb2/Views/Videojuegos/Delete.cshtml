@@ -1,0 +1,63 @@
+@model appWeb2.Models.Videojuegos
+
+<style>
+    .delete-container {
+        background: #1a1a1a;
+        padding: 40px;
+        border-radius: 20px;
+        border: 2px solid #dc3545;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+        color: white;
+        text-align: center;
+    }
+    .delete-icon {
+        font-size: 5rem;
+        color: #dc3545;
+        margin-bottom: 25px;
+        filter: drop-shadow(0 0 10px rgba(220, 53, 69, 0.4));
+    }
+    .game-name {
+        color: #ffc107;
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    .game-price {
+        font-size: 1.5rem;
+        color: #adb5bd;
+        margin-bottom: 30px;
+    }
+</style>
+
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 delete-container">
+            <div class="delete-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2 class="fw-bold mb-3">¿Eliminar Videojuego?</h2>
+            <p class="text-muted mb-5">Esta acción no se puede deshacer y borrará el juego de forma permanente.</p>
+            
+            <div class="game-info border-top border-bottom border-secondary py-4 mb-4">
+                <div class="game-name text-uppercase">@Model.Titulo</div>
+                <div class="game-price">Valor estimado: <span class="text-white">$@Model.Precio</span></div>
+                @if (!string.IsNullOrEmpty(Model.imagen))
+                {
+                    <img src="@Model.imagen" alt="@Model.Titulo" class="img-fluid rounded mb-3 shadow" style="max-height: 200px;" />
+                }
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex flex-column gap-3">
+                    <button type="submit" class="btn btn-danger btn-lg fw-bold py-3">
+                        <i class="fas fa-trash-alt me-2"></i>CONFIRMAR ELIMINACIÓN
+                    </button>
+                    <a asp-action="Index" class="btn btn-dark btn-lg">
+                        <i class="fas fa-times me-2"></i>CANCELAR Y VOLVER
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,103 @@
+@model IEnumerable<appWeb2.Models.Videojuegos>
+
+@{
+    ViewData["Title"] = "Promociones de Temporada";
+}
+
+<div class="container py-4">
+    <div class="row mb-5 align-items-center border-bottom border-warning pb-3">
+        <div class="col-md-8 text-start">
+            <h2 class="fw-bold mb-0 text-warning">
+                <i class="fas fa-tags me-2"></i>Promociones
+            </h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-warning fw-bold px-4 shadow-sm py-2">
+                <i class="fas fa-plus me-2"></i>Agregar nuevo
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var juego in Model)
+            {
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card game-card h-100 border-0 shadow-lg" style="border-right-color: #ffd700 !important; border-right-style: solid; border-right-width: 3px;">
+
+                        <div class="badge-top bg-danger text-white">
+                            +@juego.EdadMinima
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(juego.imagen))
+                        {
+                            <img src="@juego.imagen" class="card-img-top game-img" alt="@juego.Titulo" style="height: 200px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="game-img bg-dark d-flex align-items-center justify-content-center">
+                                <i class="fas fa-image fa-3x text-secondary"></i>
+                            </div>
+                        }
+
+                        <div class="card-body d-flex flex-column bg-dark text-white border-top border-secondary">
+                            <h5 class="card-title fw-bold mb-1 text-warning">@juego.Titulo</h5>
+
+
+                            <p class="card-text text-light-50 small flex-grow-1" style="color: rgba(255,255,255,0.6);">
+                                @(juego.Descripcion?.Length > 60 ? juego.Descripcion.Substring(0, 57) + "..." : juego.Descripcion)
+                            </p>
+
+                            <h4 class="price mt-auto mb-3 text-white fw-bold">$@juego.Precio</h4>
+
+                            <form asp-controller="Paypal" asp-action="CreateOrder" method="post" class="mb-2">
+                                <input type="hidden" name="videojuegoId" value="@juego.Id" />
+                                <button type="submit" class="btn btn-success w-100 rounded-pill btn-sm fw-bold">
+                                    <i class="fab fa-paypal me-1"></i>Comprar
+                                </button>
+                            </form>
+                            <div class="d-flex gap-2">
+                                <a asp-controller="Videojuegos" asp-action="Edit" asp-route-id="@juego.Id" class="btn btn-outline-primary flex-grow-1 rounded-pill btn-sm">
+                                    <i class="fas fa-edit me-1"></i>Editar
+                                </a>
+                                <a asp-controller="Videojuegos" asp-action="Delete" asp-route-id="@juego.Id" class="btn btn-outline-danger flex-grow-1 rounded-pill btn-sm">
+                                    <i class="fas fa-trash me-1"></i>Borrar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <div class="p-5 border border-secondary rounded bg-dark-custom">
+                    <i class="fas fa-tag fa-4x text-secondary mb-3 opacity-25"></i>
+                    <h4 class="text-light-50">No hay promociones activas.</h4>
+                    <div class="mt-5 text-center">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-warning px-4 fw-bold">
+                            <i class="fas fa-arrow-left me-2"></i>Volver al Inicio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="mt-5 text-center">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-warning px-4 fw-bold">
+            <i class="fas fa-arrow-left me-2"></i>Volver al Inicio
+        </a>
+    </div>
+</div>
+
+<style>
+    .text-light-50 {
+        color: rgba(255, 255, 255, 0.5) !important;
+    }
+    .bg-dark-custom {
+        background-color: #00232a;
+    }
+</style>

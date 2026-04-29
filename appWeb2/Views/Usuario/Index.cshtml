@@ -1,0 +1,31 @@
+﻿@model IEnumerable<appWeb2.Models.Usuario>
+<h2>Lista de videojuegos</h2>
+<a asp-action="Create" class="btn btn-primary">Nuevo Juego</a>
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>password</th>
+            <th>FechaRegistro</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Usuario in Model)
+        {
+            <tr>
+                <td>@Usuario.Nombre</td>
+                <td>@Usuario.Correo</td>
+                <td>@Usuario.Password</td>
+                <td>@Usuario.FechaRegistro</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@Usuario.Id">Editar</a>
+                    <a asp-action="Details" asp-route-id="@Usuario.Id">ver</a>
+                    <a asp-action="Delete" asp-route-id="@Usuario.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

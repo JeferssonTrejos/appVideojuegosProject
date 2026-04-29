@@ -1,0 +1,122 @@
+@model appWeb2.Models.Videojuegos
+
+<style>
+    .form-dark-container {
+        background: #0f1418;
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid #2e3b4a;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+        color: white;
+    }
+    .form-dark-container label {
+        color: #ffc107 !important;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+    .form-control, .form-select {
+        background-color: #1a2228 !important;
+        border: 1px solid #3d4b5a !important;
+        color: white !important;
+        padding: 12px;
+        border-radius: 12px;
+        transition: 0.3s;
+    }
+    .form-control:focus {
+        border-color: #ffc107 !important;
+        box-shadow: 0 0 12px rgba(255, 193, 7, 0.2) !important;
+    }
+    .img-preview-card {
+        background: #1a2228;
+        border: 1px dashed #3d4b5a;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 form-dark-container">
+            <h2 class="text-warning text-center fw-bold mb-5 border-bottom border-secondary pb-3">
+                <i class="fas fa-edit me-3"></i>Modificar Información de Juego
+            </h2>
+
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="imagen" />
+
+                <div class="row g-4">
+                    <!-- COLUMNA IZQUIERDA: DATOS -->
+                    <div class="col-md-8">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label asp-for="Titulo" class="form-label">Título del Videojuego</label>
+                                <input asp-for="Titulo" class="form-control" />
+                                <span asp-validation-for="Titulo" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Categoria" class="form-label">Género / Categoría</label>
+                                <input asp-for="Categoria" class="form-control" />
+                                <span asp-validation-for="Categoria" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Precio" class="form-label">Precio de Venta ($)</label>
+                                <input asp-for="Precio" class="form-control" />
+                                <span asp-validation-for="Precio" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="EdadMinima" class="form-label">Restricción de Edad</label>
+                                <input asp-for="EdadMinima" type="number" class="form-control" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="FechaRegistro" class="form-label">Fecha de Registro</label>
+                                <input asp-for="FechaRegistro" type="date" class="form-control" />
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Descripcion" class="form-label">Descripción Completa</label>
+                                <textarea asp-for="Descripcion" class="form-control" rows="4"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA: IMAGEN -->
+                    <div class="col-md-4">
+                        <div class="img-preview-card h-100 d-flex flex-column gap-3">
+                            <label class="form-label d-block">Carátula del Juego</label>
+                            <img src="@Model.imagen" alt="Vista previa" class="img-fluid rounded shadow-sm mb-3" />
+                            <div class="mt-auto">
+                                <label class="form-label small text-info">Sustituir Imagen</label>
+                                <input type="file" name="archivoImagen" class="form-control form-control-sm" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FILA INFERIOR: PROMO Y BOTONES -->
+                    <div class="col-12 mt-4">
+                        <div class="form-check form-switch p-3 border border-warning rounded bg-dark mb-4">
+                            <input asp-for="EnPromocion" class="form-check-input ms-0 me-3" type="checkbox" role="switch" style="width: 3.5rem; height: 1.7rem;">
+                            <label class="form-check-label h5 mb-0 text-white" asp-for="EnPromocion">¿Este juego tiene Promoción Activa?</label>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-warning btn-lg flex-grow-1 fw-bold py-3">
+                                <i class="fas fa-sync-alt me-2"></i>ACTUALIZAR CAMBIOS
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-light btn-lg px-5 border-secondary">
+                                Regresar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
